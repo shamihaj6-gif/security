@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard | Security Analysis Suite</title>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131a2a;
+            --border-color: #23304a;
+            --accent: #00f0ff;
+            --accent-hover: #00c4d1;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --safe: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--accent);
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p.desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: #090d16;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #0b0f19;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            background: #090d16;
+            border-left: 4px solid var(--border-color);
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .result-box.safe { border-left-color: var(--safe); }
+        .result-box.warning { border-left-color: var(--warning); }
+        .result-box.danger { border-left-color: var(--danger); }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .badge.safe { background: rgba(16, 185, 129, 0.2); color: var(--safe); }
+        .badge.warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .badge.danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+        ul {
+            padding-left: 18px;
+            margin-top: 8px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .header-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .header-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🛡️ CyberGuard Security Suite</h1>
+        <p>Threat Detection, Credential Auditing & Web Header Inspection Toolkit</p>
+    </header>
+
+    <div class="container">
+        <!-- Tool 1: Phishing URL Scanner -->
+        <div class="card">
+            <h2>🔗 Phishing URL Analyzer</h2>
+            <p class="desc">Scan links for suspicious keywords, IP masking, and missing HTTPS encryption.</p>
+            <div class="input-group">
+                <input type="text" id="urlInput" placeholder="e.g., http://192.168.1.1/login-verify">
+                <button onclick="scanUrl()">Analyze URL</button>
+            </div>
+            <div id="urlResult" class="result-box"></div>
+        </div>
+
+        <!-- Tool 2: Password Entropy Checker -->
+        <div class="card">
+            <h2>🔐 Password Entropy Auditor</h2>
+            <p class="desc">Calculate cryptographic bit entropy and resistance against brute-force attacks.</p>
+            <div class="input-group">
+                <input type="password" id="passInput" placeholder="Enter password to test...">
+                <button onclick="checkPassword()">Audit Password</button>
+            </div>
+            <div id="passResult" class="result-box"></div>
+        </div>
+
+        <!-- Tool 3: HTTP Security Header Inspector -->
+        <div class="card">
+            <h2>🌐 HTTP Header Inspector</h2>
+            <p class="desc">Check if a live website implements HSTS, CSP, and anti-clickjacking headers.</p>
+            <div class="input-group">
+                <input type="text" id="headerUrlInput" placeholder="e.g., https://github.com">
+                <button onclick="inspectHeaders()">Inspect Headers</button>
+            </div>
+            <div id="headerResult" class="result-box"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Scan URL Function
+        async function scanUrl() {
+            const url = document.getElementById('urlInput').value;
+            const resBox = document.getElementById('urlResult');
+            resBox.style.display = 'block';
+            resBox.className = 'result-box';
+            resBox.innerHTML = 'Scanning URL heuristics...';
+
+            try {
+                const response = await fetch('/api/scan-url', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    resBox.className = 'result-box danger';
+                    resBox.innerHTML = `<strong>Error:</strong> ${data.error}`;
+                    return;
+                }
+
+                resBox.className = `result-box ${data.status}`;
+                const findingsHtml = data.findings.map(item => `<li>${item}</li>`).join('');
+                resBox.innerHTML = `
+                    <span class="badge ${data.status}">${data.verdict}</span>
+                    <div><strong>Risk Score:</strong> ${data.risk_score} / 100</div>
+                    <ul>${findingsHtml}</ul>
+                `;
+            } catch (err) {
+                resBox.className = 'result-box danger';
+                resBox.innerHTML = 'Server connection failed. Ensure Python backend is running.';
+            }
+        }
+
+        // 2. Check Password Function
+        async function checkPassword() {
+            const password = document.getElementById('passInput').value;
+            const resBox = document.getElementById('passResult');
+            resBox.style.display = 'block';
+            resBox.className = 'result-box';
+            resBox.innerHTML = 'Calculating entropy...';
+
+            try {
+                const response = await fetch('/api/check-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    resBox.className = 'result-box danger';
+                    resBox.innerHTML = `<strong>Error:</strong> ${data.error}`;
+                    return;
+                }
+
+                resBox.className = `result-box ${data.status}`;
+                const tipsHtml = data.tips.map(tip => `<li>${tip}</li>`).join('');
+                resBox.innerHTML = `
+                    <span class="badge ${data.status}">${data.strength} Password</span>
+                    <div><strong>Entropy:</strong> ${data.entropy} bits</div>
+                    <ul>${tipsHtml}</ul>
+                `;
+            } catch (err) {
+                resBox.className = 'result-box danger';
+                resBox.innerHTML = 'Server connection failed.';
+            }
+        }
+
+        // 3. Inspect HTTP Headers Function
+        async function inspectHeaders() {
+            const url = document.getElementById('headerUrlInput').value;
+            const resBox = document.getElementById('headerResult');
+            resBox.style.display = 'block';
+            resBox.className = 'result-box';
+            resBox.innerHTML = 'Fetching target HTTP headers...';
+
+            try {
+                const response = await fetch('/api/inspect-headers', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    resBox.className = 'result-box danger';
+                    resBox.innerHTML = `<strong>Error:</strong> ${data.error}`;
+                    return;
+                }
+
+                resBox.className = 'result-box safe';
+                const headersHtml = data.headers.map(h => `
+                    <div class="header-item">
+                        <strong>${h.header}:</strong> 
+                        <span style="color: ${h.present ? '#10b981' : '#ef4444'}">
+                            ${h.present ? 'Present' : 'Missing'}
+                        </span>
+                        <div style="font-size: 0.8rem; color: #94a3b8;">${h.description}</div>
+                    </div>
+                `).join('');
+
+                resBox.innerHTML = `
+                    <div style="margin-bottom: 8px;"><strong>HTTP Status:</strong> ${data.status_code}</div>
+                    ${headersHtml}
+                `;
+            } catch (err) {
+                resBox.className = 'result-box danger';
+                resBox.innerHTML = 'Server connection failed.';
+            }
+        }
+    </script>
+</body>
+</html>
